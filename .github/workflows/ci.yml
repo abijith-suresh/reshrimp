@@ -15,13 +15,13 @@ jobs:
     name: CI
     permissions:
       contents: read
-    uses: abijith-suresh/workflows/.github/workflows/ci.yml@c299f85c6c0c73fff9b2a1e420484f5bdb482ff1 # v0.9.0
+    uses: abijith-suresh/workflows/.github/workflows/ci.yml@17bb343baf493ec40eebfa542a83e929affd5d1d # v0.10.0
 
   dependency-review:
     name: dependency-review
     permissions:
       contents: read
-    uses: abijith-suresh/workflows/.github/workflows/dependency-review.yml@c299f85c6c0c73fff9b2a1e420484f5bdb482ff1 # v0.9.0
+    uses: abijith-suresh/workflows/.github/workflows/dependency-review.yml@17bb343baf493ec40eebfa542a83e929affd5d1d # v0.10.0
 
   gate:
     name: gate
@@ -32,6 +32,6 @@ jobs:
     permissions: {}
     steps:
       - name: Require every job to succeed
-        uses: abijith-suresh/workflows/.github/actions/gate@c299f85c6c0c73fff9b2a1e420484f5bdb482ff1 # v0.9.0
+        uses: abijith-suresh/workflows/.github/actions/gate@17bb343baf493ec40eebfa542a83e929affd5d1d # v0.10.0
         with:
           needs: ${{ toJSON(needs) }}
