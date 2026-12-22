@@ -15,7 +15,7 @@ jobs:
     name: CI
     permissions:
       contents: read
-    uses: abijith-suresh/workflows/.github/workflows/ci.yml@c299f85c6c0c73fff9b2a1e420484f5bdb482ff1 # v0.9.0
+    uses: abijith-suresh/workflows/.github/workflows/ci.yml@bd8ee02c6a94c660b5d9e78fe89d9fd61545c808 # canary for workflows#68
 
   dependency-review:
     name: dependency-review
