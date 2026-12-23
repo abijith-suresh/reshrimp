@@ -24,7 +24,7 @@ The first `bun run dev` or `bun run build` downloads about 100 MB of background-
 | `bun run test:e2e:build` | Build, then run the Playwright browser tests.                                                           |
 | `bun run format`         | Fix formatting (Biome).                                                                                 |
 
-The `pre-push` hook runs `bun run verify`. CI runs the same checks except coverage and the asset-sync tests, then adds the browser tests. Install the browsers once with `bunx playwright install chromium firefox webkit`.
+The `pre-push` hook runs `bun run verify`. CI runs `bun run verify` too, and a separate job builds the app again and runs the browser tests. Install the browsers once with `bunx playwright install chromium firefox webkit`.
 
 Add a focused test for the behavior you change, at the layer that can catch the bug:
 
