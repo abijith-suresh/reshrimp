@@ -86,9 +86,11 @@ export async function downloadImage(page: Page) {
   const pending = page.waitForEvent("download");
   await button.click();
   const download = await pending;
-  const path = await download.path();
-  if (!path) throw new Error("Download did not produce a file");
-  return { name: download.suggestedFilename(), bytes: await readFile(path) };
+  const name = download.suggestedFilename();
+  // CI connects to remote browsers, where download.path() is unavailable.
+  const path = base.info().outputPath(name);
+  await download.saveAs(path);
+  return { name, bytes: await readFile(path) };
 }
 
 export { decodeImage } from "./imageAssertions";
