@@ -3,6 +3,9 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
   "customizations": {
     "vscode": {
       "extensions": [
@@ -33,5 +36,5 @@
     }
   },
   "postCreateCommand": "mise trust && mise install && mise exec -- bun install --frozen-lockfile",
-  "remoteUser": "nodeuser"
+  "remoteUser": "vscode"
 }
