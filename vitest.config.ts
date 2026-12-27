@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import solid from "vite-plugin-solid";
 import { defineConfig } from "vitest/config";
@@ -13,6 +14,8 @@ export default defineConfig({
     conditions: ["browser", "development"],
   },
   test: {
+    // Watch mode defaults to half the CPUs. Only cap workers when that leaves at least four.
+    maxWorkers: process.env.CI || availableParallelism() < 8 ? undefined : 4,
     coverage: {
       provider: "v8",
       reporter: ["text", "json-summary", "html"],

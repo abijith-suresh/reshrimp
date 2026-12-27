@@ -16,6 +16,9 @@ bun run dev
 
 The first `bun run dev` or `bun run build` downloads about 100 MB of background-removal model files into `public/background-removal/`, so it needs network access. Run the commands below with `mise exec --` if mise is not activated in your shell.
 
+When another checkout is using the preview port, choose a free one for the browser tests with
+`PLAYWRIGHT_PORT=4399 bun run test:e2e:build`. Each run starts its own preview.
+
 ## Checks
 
 | Command                  | What it does                                                                                            |
