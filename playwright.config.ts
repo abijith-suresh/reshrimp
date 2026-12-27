@@ -1,5 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 4322);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error("PLAYWRIGHT_PORT must be an integer from 1 to 65535");
+}
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
@@ -7,7 +13,7 @@ export default defineConfig({
   workers: 2,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:4322",
+    baseURL,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -52,8 +58,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "bun run preview --host 127.0.0.1 --port 4322 --ignore-lock",
-    url: "http://127.0.0.1:4322/app",
+    command: `bun run preview --host 127.0.0.1 --port ${port} --ignore-lock`,
+    url: `${baseURL}/app`,
     reuseExistingServer: false,
   },
 });
