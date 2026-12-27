@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/solid-js": "^7.1.6",
+    "@astrojs/solid-js": "^8.0.0",
     "@imgly/background-removal": "^1.7.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.13",
